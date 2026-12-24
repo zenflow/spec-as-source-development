@@ -47,6 +47,26 @@ gh skill install zenflow/spec-as-source-development spec-as-source-development
 Keep `/tree/plugins` in the `npx` command. Each release copies the tagged skill to that branch. The shorter URL follows `main` and can include unreleased changes.
 
 <details>
+<summary>Install or update SASD in ChatGPT</summary>
+
+If your account supports [Skills](https://help.openai.com/en/articles/20001066-skills-in-chatgpt), paste this into ChatGPT. Repeat it for updates.
+
+```text
+Install or update my personal ChatGPT skill spec-as-source-development.
+Get the latest release tag from
+https://github.com/zenflow/spec-as-source-development/releases/latest
+Use the files in skills/spec-as-source-development/ at that tag.
+If installed, update it in place only if the files differ.
+Verify the installed files and report the release tag.
+```
+
+Alternatively, upload `spec-as-source-development-v*.zip` from the [latest release](https://github.com/zenflow/spec-as-source-development/releases/latest) via **Plugins → Skills → Add → Upload from your computer**.
+
+To use SASD without a project, type `@` in a chat and select `spec-as-source-development`.
+
+</details>
+
+<details>
 <summary>Pin a version, install manually, or use a plugin</summary>
 
 For a **specific version**, use a pinned command from its [release notes](https://github.com/zenflow/spec-as-source-development/releases).

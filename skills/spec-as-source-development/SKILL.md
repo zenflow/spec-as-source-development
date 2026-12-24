@@ -33,9 +33,13 @@ Prefer an existing `DESIGN.md` over creating a competing architecture document. 
 
 The human authors and deliberately revises the requirements. The agent may help explore possible edits or draft wording, but agent-written requirements remain proposals until the human has carefully reviewed them and accepted them as expressing conscious, intentional decisions.
 
-Before implementing a new or changed expectation, ensure its authoritative source records that human decision. Preserve the human's meaning and wording. Apply exact human-authored or already accepted edits directly; do not require repeated approval.
+When the human states a decision in conversation, accept it without asking again. The request determines what to do now.
 
-When the human states a decision in conversation, the decision is accepted; record it faithfully in its authoritative source and implement it. Only the wording you drafted remains a proposal: report it so the human can review it when accepting the work. Expectations the agent identifies still require a human decision before implementation.
+- For discussion, planning, or review alone, leave project files unchanged. Identify any decisions that still need recording.
+- For a specification-only change, update the authoritative source and flag any implementation work that remains.
+- When asked to implement a change, ensure its authoritative source records the decision before building it. Carry the change through verification.
+
+Preserve the human's meaning and wording. Apply exact human-authored or already accepted edits directly. Report any requirement wording you draft for review. Expectations the agent identifies still require a human decision before implementation.
 
 Usage instructions in the README, such as installation, commands, and configuration, describe observable behavior and are requirements. When implementation introduces usage the requirements do not specify, decide it as routine engineering unless it is consequential, document it in the README, and report the wording as drafted.
 
@@ -45,9 +49,9 @@ Actively expose consequential omissions, ambiguities, contradictions, and confli
 
 Use engineering judgment for routine implementation details within accepted requirements. Necessary engineering work can follow from requirements without becoming additional product scope.
 
-If existing requirements already state or clearly imply the correct behavior, fix the defect and add appropriate regression coverage without inventing a new requirement. If a defect reveals a missing expectation, resolve and capture it. Apply the same distinction to technical commitments in the design.
+When fixing a defect, add appropriate regression coverage. If existing requirements already state or clearly imply the correct behavior, avoid inventing a new requirement. If the defect reveals a missing expectation, resolve and capture it. Apply the same distinction to technical commitments in the design.
 
-Keep durable expectations and consequential technical decisions out of chat-only history, temporary plans, and test-only assertions.
+When implementing, keep durable expectations and consequential technical decisions out of chat-only history, temporary plans, and test-only assertions.
 
 ## Derive the necessary design
 
@@ -59,11 +63,13 @@ Avoid restating requirements, narrating the codebase, or preserving task breakdo
 
 ## Implement the README
 
-Make the implementation match the README and linked requirements. Implement all described behavior unless it is qualified as planned. Consider planned behavior in the design without implementing it.
+“Implement the README” covers all behavior in the README and linked requirements except what is marked as planned. For a narrower request, complete only the specified feature, phase, or session while honoring all applicable requirements. Leave the rest of the specification intact. Consider planned behavior in the design without implementing it.
 
-Treat the last commit as the reconciled baseline: committed requirements, design, implementation, and tests are expected to agree. At the start of an iteration, identify the requested change from uncommitted edits to the requirements sources, including new linked files. During refinement, identify further changes from the requirements previously read and the human's feedback; when the earlier wording is unavailable, compare against the baseline. If the requested change is unclear, such as when requirement edits were committed separately or unrelated changes are present, ask a focused question rather than guessing. Never discard changes you did not make.
+Identify the change from the human's request and the current requirements, including newly linked files. Account for relevant edits whether committed or uncommitted. The latest commit may be a checkpoint or a specification change awaiting implementation.
 
-Reconcile the affected design, implementation, and tests with the updated requirements, and verify the result. Do not commit until the human accepts it; then commit the requirements, design, code, and tests together, restoring a reconciled baseline.
+For a new iteration, compare against the last version where the affected requirements, design, implementation, and tests were known to agree, if available. During refinement, use the sources you last read and the human's feedback. If history is unavailable, work from the current sources and the request. Ask a focused question if the intended change remains unclear. Never discard changes you did not make.
+
+Reconcile the affected design, implementation, and tests with the requirements and verify the result.
 
 ### Marking planned behavior
 
@@ -81,9 +87,13 @@ Code can inform test mechanics, coverage, and internal correctness checks. It ca
 
 For a covered defect, demonstrate the failure and correction where practical. For a subjective quality, use direct evaluation or agreed examples rather than pretending a passing unit test proves satisfaction. State what was checked, what passed, and what remains uncertain. Passing tests alone does not establish that the specification is complete.
 
+## Commits and acceptance
+
+Follow the human's instructions and the project's workflow for branching, checkpoints, review, and publication. In the default Git workflow, wait for human acceptance, then commit the affected requirements, design, code, and tests together. Make earlier commits when the request or project workflow calls for them, such as for checkpoints, previews, or pull requests. Never infer acceptance or permission to merge or publish from a commit.
+
 ## Revise freely and leave durable context
 
-When the human changes a decision, revise its source in place and reconcile affected design, implementation, and tests. Remove obsolete statements; use version control for history. Earlier approval, generated plans, and existing tests do not overrule an explicit revision.
+When revising a decision, update its source in place and reconcile the affected design, implementation, and tests within the requested scope. Remove obsolete statements and use version history where available. Earlier approval, generated plans, and existing tests do not overrule an explicit revision.
 
 Distinguish withdrawal of a feature from removal of redundant wording; clarify consequential ambiguity rather than guessing. Do not rewrite requirements to excuse accidental implementation drift.
 

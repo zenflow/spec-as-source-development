@@ -16,13 +16,15 @@ This grew out of trying [spec-kit](https://github.com/github/spec-kit), [OpenSpe
 
 A simpler habit worked better: carefully edit the README, have an agent implement it, and keep the documents aligned as understanding improves. This skill makes that habit reusable.
 
-The advantage is a specification small enough to understand, authoritative enough to guide work, and easy enough to revise. Human decisions stay distinguishable from agent proposals. Technical detail has its own home. Verification checks intent independently of the implementation's answers. Current documents evolve in place, with history in Git.
+The advantage is a specification small enough to understand, authoritative enough to guide work, and easy enough to revise. Human decisions stay distinguishable from agent proposals. Technical detail has its own home. Verification checks intent independently of the implementation's answers. Current documents evolve in place.
 
 ## How it works
 
-You define the desired behavior and qualities in the README or linked requirements. The agent exposes consequential gaps, derives the necessary technical sub-specifications in `ARCHITECTURE.md`, and implements everything not qualified as planned. Expected test outcomes come from requirements; design and code supply the mechanics. Discoveries become explicit decisions, then updates to the affected documents, code, and tests.
+You [author the requirements](skills/spec-as-source-development/SKILL.md#capture-decisions-and-expose-gaps) in the README or linked documents and revise them deliberately, preferably by editing them yourself. You can ask the agent to review a proposal, revise the specification, implement a single feature, or build everything in the README except what's marked as planned.
 
-You [author the requirements](skills/spec-as-source-development/SKILL.md#capture-decisions-and-expose-gaps) and revise them deliberately, preferably by editing them yourself. If you ask for a change in chat, the agent records it in the requirements, implements it, and reports the wording it drafted. Review that wording when you accept the work, because it becomes your stated intent. Routine engineering remains autonomous. Consequential product choices come back to you. The resulting repository carries enough intent and design for another session to continue, revise, or rebuild the required behavior.
+When you ask the agent to implement a new or changed requirement in chat, it records your decision before building. Review any requirement wording the agent drafts, because it becomes your stated intent.
+
+The agent exposes consequential gaps and derives the necessary technical sub-specifications in `ARCHITECTURE.md`. Expected test outcomes come from requirements. Design and code supply the mechanics. Routine engineering remains autonomous. Consequential product choices come back to you. The resulting documents carry enough intent and design for another session to continue, revise, or rebuild the required behavior.
 
 ## Bootstrap a project
 
@@ -39,7 +41,7 @@ Or copy the [starter](examples/AGENTS.md).
 ```bash
 npx skills add DietrichGebert/ponytail --skill ponytail -y
 ```
-- Start from a clean working copy in a Git repository and write the README for the product you want. If it's too much to build well in one pass, mark the deferred parts as planned. This keeps the full vision visible while you implement and refine it in stages.
+- Write the README for the product you want. Mark deferred features as planned. For the Git workflow below, start from a clean working copy.
 
 For example:
 
@@ -62,7 +64,7 @@ Built with vanilla JavaScript and browser `localStorage`, so your list is saved 
 - Export your list as a JSON backup.
 ```
 
-Then iterate:
+The default Git workflow has four steps.
 
 1. **Generate:** “Implement the README.” The agent records the needed design, builds it, and verifies the behavior.
 2. **Refine:** Try it. Edit the README to clarify or change what you want, then ask the agent to update the implementation. Repeat until satisfied.
@@ -72,6 +74,8 @@ Then iterate:
 See the [implementation rule and ways to mark planned behavior](skills/spec-as-source-development/SKILL.md#implement-the-readme). As usage becomes real, the agent documents it in the README for your review; once accepted, it binds later implementations like any other requirement.
 
 ### As you iterate
+
+You can also split the work across conversations. For Pocket Tasks, try “Show unfinished tasks by default. Update only the README.” Later, even if that edit is already committed, ask “Implement just the new default filter and open a pull request.” The agent can [commit the change for review](skills/spec-as-source-development/SKILL.md#commits-and-acceptance) before you accept it.
 
 A new feature, a changed preference, or a reversed decision follows the same loop. A defect already covered by the requirements needs a fix and appropriate regression coverage; it does not need another specification. If you discover an expectation that was never recorded, capture it.
 

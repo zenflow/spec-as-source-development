@@ -1,0 +1,21 @@
+{
+  "name": "zenflow-sasd",
+  "interface": {
+    "displayName": "Spec-as-Source Development"
+  },
+  "plugins": [
+    {
+      "name": "spec-as-source-development",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/zenflow/spec-as-source-development.git",
+        "ref": "plugins"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

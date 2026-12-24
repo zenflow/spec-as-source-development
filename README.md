@@ -87,6 +87,22 @@ These additions to the methodology are planned and not yet available:
 
 - Instructions and features for integrating the workflow into existing (brownfield) projects.
 
+## Install a release
+
+For a specific version, use the pinned commands or download the standalone skill ZIP from [GitHub Releases](https://github.com/zenflow/spec-as-source-development/releases/latest). To install the latest release with GitHub CLI, run the following command.
+
+```sh
+gh skill install zenflow/spec-as-source-development spec-as-source-development
+```
+
+You can also install SASD as a plugin through the repository's marketplace. Choose one installation method, then [adopt the workflow](#bootstrap-a-project) in your project.
+
+| Client | Register the marketplace | Install the plugin |
+| --- | --- | --- |
+| Codex | `codex plugin marketplace add zenflow/spec-as-source-development` | `codex plugin add spec-as-source-development@zenflow-sasd` |
+| Claude Code | `claude plugin marketplace add zenflow/spec-as-source-development` | `claude plugin install spec-as-source-development@zenflow-sasd` |
+| Copilot CLI | `copilot plugin marketplace add zenflow/spec-as-source-development` | `copilot plugin install spec-as-source-development@zenflow-sasd` |
+
 ## Lineage and maintenance
 
 The name draws on Birgitta Böckeler's distinction between [spec-first, spec-anchored, and spec-as-source development](https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html). The workflow grew from [README-driven development](https://tom.preston-werner.com/2010/08/23/readme-driven-development.html), its former name here.

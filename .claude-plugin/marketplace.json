@@ -1,0 +1,17 @@
+{
+  "name": "zenflow-sasd",
+  "owner": {
+    "name": "zenflow"
+  },
+  "plugins": [
+    {
+      "name": "spec-as-source-development",
+      "description": "Keep product decisions in the specification and verify implementation against them.",
+      "source": {
+        "source": "github",
+        "repo": "zenflow/spec-as-source-development",
+        "ref": "plugins"
+      }
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+name: Check and release SASD
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize, edited]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check the squash title
+        if: github.event_name == 'pull_request'
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: python3 .github/release.py --check-title "$PR_TITLE"
+      - name: Test release decisions and package metadata
+        run: |
+          python3 -B -m unittest discover -s .github -v
+          cmp LICENSE skills/spec-as-source-development/LICENSE.txt
+          jq -e '.plugins[0].name == "spec-as-source-development"' .agents/plugins/marketplace.json .claude-plugin/marketplace.json
+          jq -e '.name == "spec-as-source-development"' .github/plugin-template.json
+          bash -n .github/publish.sh
+      - name: Validate the Agent Skill with GitHub CLI
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh skill publish --dry-run
+      - name: Check the local install with the Skills CLI
+        env:
+          DISABLE_TELEMETRY: "1"
+        run: |
+          cd "$(mktemp -d)"
+          npx --yes skills@1.12.2 add "$GITHUB_WORKSPACE" --skill spec-as-source-development --agent codex --copy -y
+          diff -r "$GITHUB_WORKSPACE/skills/spec-as-source-development" .agents/skills/spec-as-source-development
+
+  publish:
+    needs: check
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    concurrency: sasd-release
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      tag: ${{ steps.publish.outputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Publish the GitHub release and marketplace plugin
+        id: publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/publish.sh
+
+  verify:
+    needs: publish
+    if: needs.publish.outputs.tag != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      TAG: ${{ needs.publish.outputs.tag }}
+      SKILL: spec-as-source-development
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.TAG }}
+          persist-credentials: false
+      - name: Verify the tagged GitHub CLI install
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh skill install "$GITHUB_REPOSITORY" "$SKILL@$TAG" --dir "$RUNNER_TEMP/github"
+          cmp LICENSE "$RUNNER_TEMP/github/$SKILL/LICENSE.txt"
+      - name: Verify the tagged Skills CLI install
+        env:
+          DISABLE_TELEMETRY: "1"
+        run: |
+          cd "$(mktemp -d)"
+          npx --yes skills@1.12.2 add "$GITHUB_REPOSITORY@$TAG" --skill "$SKILL" --agent codex --copy -y
+          diff -r "$GITHUB_WORKSPACE/skills/$SKILL" ".agents/skills/$SKILL"

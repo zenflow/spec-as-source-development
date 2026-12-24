@@ -18,6 +18,10 @@ SKILL.md defines the methodology. Read [README.md](README.md) for its purpose an
 
 ## Releasing
 
-- Versions are Git tags (X.Y.Z) with a GitHub release of the same tag; no version file exists.
-- Check gh release view <previous tag> and mirror its structure: title `Spec-as-Source Development vX.Y.Z`, summary, install command pinned with `@vX.Y.Z`, README link at the tag, MIT line.
-- Summarize changes since the last tag (`git log <tag>..HEAD`) in the notes; commit docs first, then tag the pushed `main` commit.
+Use [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) for commit subjects and PR titles. Squash with the PR title as the commit subject. Give users a concrete description of the change. Add any release highlights as Markdown bullets in the commit body.
+
+- Use `feat:` for a minor release and `fix:`, `perf:`, or `revert:` for a patch.
+- Use `!` before the colon or a `BREAKING CHANGE:` footer for a major release, including before 1.0.
+- Use `ci:`, `docs:`, `build:`, `test:`, `chore:`, `refactor:`, or `style:` for supporting work. These alone do not trigger releases. An optional scope, such as `fix(skill):`, works for every type.
+
+Run `python3 -B -m unittest discover -s .github` for changes to release logic. The [workflow](.github/workflows/release.yml) validates PR titles and checks the skill before publishing from `main`. Check the resulting GitHub release, its tag, and the install checks. To retry, run **Check and release SASD** from Actions on the latest `main`. Never move a published tag or edit the generated `plugins` branch by hand.

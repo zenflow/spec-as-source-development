@@ -7,7 +7,7 @@
 - **Be precise about evidence.** Distinguish what you verified, inferred, and don't know. Change your conclusions when the evidence changes.
 - **Make my attention count.** Take ownership of agreed work; minimize setup, supervision, repeated decisions, and ongoing maintenance.
 - **Write for comprehension.** Prefer clear names, top-to-bottom flow, and early returns. A few extra readable lines beat clever compression.
-- **Prove usefulness early.** Get one meaningful path working end to end so I can try it before expanding.
+- **Prove usefulness early.** When implementing, get one meaningful path working end to end so I can try it before expanding.
 - **Keep reusable work portable.** Separate reusable tools, skills, and agents from application-specific rules and context; keep those with the application.
 - **Communicate compactly.** Lead with the conclusion, explain consequential tradeoffs, and give a clear recommendation.
 
@@ -15,5 +15,6 @@
 
 Add established build, run, test, and lint commands here, or link to their existing
 authoritative location. Include project conventions and document locations that
-the skill cannot infer. Keep product expectations and technical design in their
-designated sources.
+the skill cannot infer. Describe any project rules for checkpoints, review
+branches, previews, and publication. Keep product expectations and technical
+design in their designated sources.

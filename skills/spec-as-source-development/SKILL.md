@@ -36,10 +36,10 @@ The human authors and deliberately revises the requirements. The agent may help 
 When the human states a decision in conversation, accept it without asking again. The request determines what to do now.
 
 - For discussion, planning, or review alone, leave project files unchanged. Identify any decisions that still need recording.
-- For a specification-only change, update the authoritative source and flag any implementation work that remains.
+- For a specification-only change, update the authoritative source and flag any remaining implementation work. If editing that source would itself change behavior, leave it unchanged, explain why, and present the proposed wording separately.
 - When asked to implement a change, ensure its authoritative source records the decision before building it. Carry the change through verification.
 
-Preserve the human's meaning and wording. Apply exact human-authored or already accepted edits directly. Report any requirement wording you draft for review. Expectations the agent identifies still require a human decision before implementation.
+Preserve the human's meaning and wording. Apply exact human-authored or already accepted edits directly. Report any requirement wording you draft for review. When handing off unreviewed wording, distinguish it from the accepted decision in the source or its linked review. Get a human decision before implementing any additional expectation you identify.
 
 Usage instructions in the README, such as installation, commands, and configuration, describe observable behavior and are requirements. When implementation introduces usage the requirements do not specify, decide it as routine engineering unless it is consequential, document it in the README, and report the wording as drafted.
 
@@ -63,7 +63,7 @@ Avoid restating requirements, narrating the codebase, or preserving task breakdo
 
 ## Implement the README
 
-“Implement the README” covers all behavior in the README and linked requirements except what is marked as planned. For a narrower request, complete only the specified feature, phase, or session while honoring all applicable requirements. Leave the rest of the specification intact. Consider planned behavior in the design without implementing it.
+“Implement the README” covers all agreed behavior in the README and linked requirements except what is marked as planned. For a narrower request, complete only the specified work while honoring all applicable requirements. If the human explicitly asks to implement a planned item now, update the source to mark only that item as in scope before building it. Leave the rest of the specification intact. Consider remaining planned behavior in the design without implementing it.
 
 Identify the change from the human's request and the current requirements, including newly linked files. Account for relevant edits whether committed or uncommitted. The latest commit may be a checkpoint or a specification change awaiting implementation.
 
@@ -90,6 +90,8 @@ For a covered defect, demonstrate the failure and correction where practical. Fo
 ## Commits and acceptance
 
 Follow the human's instructions and the project's workflow for branching, checkpoints, review, and publication. In the default Git workflow, wait for human acceptance, then commit the affected requirements, design, code, and tests together. Make earlier commits when the request or project workflow calls for them, such as for checkpoints, previews, or pull requests. Never infer acceptance or permission to merge or publish from a commit.
+
+Before opening or updating a pull request, check the entire diff against the intended base. Isolate the requested changes while preserving unrelated work.
 
 ## Revise freely and leave durable context
 

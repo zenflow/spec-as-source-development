@@ -16,6 +16,12 @@ SKILL.md defines the methodology. Read [README.md](README.md) for its purpose an
 - Add supporting files only when they solve a concrete need.
 - Report what changed, what was verified, and anything incomplete or unverified.
 
+## Evaluating methodology changes
+
+- Start with a concrete request and the expected agent behavior. Distinguish missing, ambiguous, or conflicting guidance from an agent ignoring a clear instruction.
+- Prefer clarifying or removing existing text. Add a rule only when its benefit justifies the extra context it consumes and the work it creates for users.
+- Compare the current and proposed guidance using that request and a related one whose outcome should stay the same. Where relevant, try reversing a decision or resuming in a fresh session.
+
 ## Releasing
 
 Use [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) for commit subjects and PR titles. Squash with the PR title as the commit subject. Give users a concrete description of the change. Add any release highlights as Markdown bullets in the commit body.

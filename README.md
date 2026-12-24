@@ -28,20 +28,56 @@ The agent exposes consequential gaps and derives the necessary technical sub-spe
 
 ## Bootstrap a project
 
-- Install this skill from your application project with the [Skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md):
-```bash
-npx skills add zenflow/spec-as-source-development --skill spec-as-source-development -y
+### 1. Install the latest release
+
+From your project root, run **one** of these commands. Select your agent and **Project** if prompted.
+
+**[Skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-add)** (Node.js and Git)
+
+```sh
+npx skills add https://github.com/zenflow/spec-as-source-development/tree/plugins
 ```
-- Add to `AGENTS.md`, or your agent's equivalent instructions file such as `CLAUDE.md`:
+
+**[GitHub CLI](https://cli.github.com/manual/gh_skill_install)** (requires `gh skill`)
+
+```sh
+gh skill install zenflow/spec-as-source-development spec-as-source-development
+```
+
+Keep `/tree/plugins` in the `npx` command. Each release copies the tagged skill to that branch. The shorter URL follows `main` and can include unreleased changes.
+
+<details>
+<summary>Pin a version, install manually, or use a plugin</summary>
+
+For a **specific version**, use a pinned command from its [release notes](https://github.com/zenflow/spec-as-source-development/releases).
+
+For a **manual install**, extract `spec-as-source-development-v*.zip` from the [latest release](https://github.com/zenflow/spec-as-source-development/releases/latest) into your agent's project skills directory. For example, Codex should find `.agents/skills/spec-as-source-development/SKILL.md`.
+
+To install a **plugin**, run both commands in your client's row. Register the marketplace only once.
+
+| Client | Register the marketplace | Install the plugin |
+| --- | --- | --- |
+| Codex | `codex plugin marketplace add zenflow/spec-as-source-development` | `codex plugin add spec-as-source-development@zenflow-sasd` |
+| Claude Code | `claude plugin marketplace add zenflow/spec-as-source-development` | `claude plugin install spec-as-source-development@zenflow-sasd` |
+| Copilot CLI | `copilot plugin marketplace add zenflow/spec-as-source-development` | `copilot plugin install spec-as-source-development@zenflow-sasd` |
+
+</details>
+
+### 2. Tell your agent to use SASD
+
+Add this line to your project's `AGENTS.md` or the equivalent file your agent reads, such as `CLAUDE.md`.
+
 ```markdown
 For development work in this project, read and follow the installed spec-as-source-development skill.
 ```
-Or copy the [starter](examples/AGENTS.md).
-- Optionally install companion skills, such as [Ponytail](https://github.com/DietrichGebert/ponytail/blob/main/INSTALL.md) for smaller implementations:
-```bash
-npx skills add DietrichGebert/ponytail --skill ponytail -y
-```
-- Write the README for the product you want. Mark deferred features as planned. For the Git workflow below, start from a clean working copy.
+
+For a new instructions file, you can use the [starter](examples/AGENTS.md) instead. [Ponytail](https://github.com/DietrichGebert/ponytail/blob/main/INSTALL.md#skills-cli) is an optional companion for keeping implementations small.
+
+To check the setup, start a fresh session in the project and ask “Which skill defines our development workflow? Read it and show me its path without changing any files.”
+
+### 3. Write your README
+
+Describe the product you want and mark deferred features as planned. For the Git workflow below, start from a clean working copy.
 
 For example:
 
@@ -86,22 +122,6 @@ The skill guides agent behavior; review and verification establish whether it fo
 These additions to the methodology are planned and not yet available:
 
 - Instructions and features for integrating the workflow into existing (brownfield) projects.
-
-## Install a release
-
-For a specific version, use the pinned commands or download the standalone skill ZIP from [GitHub Releases](https://github.com/zenflow/spec-as-source-development/releases/latest). To install the latest release with GitHub CLI, run the following command.
-
-```sh
-gh skill install zenflow/spec-as-source-development spec-as-source-development
-```
-
-You can also install SASD as a plugin through the repository's marketplace. Choose one installation method, then [adopt the workflow](#bootstrap-a-project) in your project.
-
-| Client | Register the marketplace | Install the plugin |
-| --- | --- | --- |
-| Codex | `codex plugin marketplace add zenflow/spec-as-source-development` | `codex plugin add spec-as-source-development@zenflow-sasd` |
-| Claude Code | `claude plugin marketplace add zenflow/spec-as-source-development` | `claude plugin install spec-as-source-development@zenflow-sasd` |
-| Copilot CLI | `copilot plugin marketplace add zenflow/spec-as-source-development` | `copilot plugin install spec-as-source-development@zenflow-sasd` |
 
 ## Lineage and maintenance
 

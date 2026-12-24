@@ -23,7 +23,7 @@ Keep the methodology in `SKILL.md`. The README summarizes it and links to the co
 
 Because a skill's text is its behavior, `SKILL.md` is both the implementation and the README's linked requirements. Changes to its rules are requirement changes, so report agent-drafted wording for review.
 
-The README's [bootstrap instructions](README.md#bootstrap-a-project) use the Skills CLI to install the package and a single `AGENTS.md` instruction to adopt it. Project-specific commands and conventions belong in the adopting project's working instructions.
+The README's [bootstrap instructions](README.md#bootstrap-a-project) offer several ways to install the same released skill. All use a single project instruction to adopt it. Project-specific commands and conventions belong in the adopting project's working instructions.
 
 Both license files contain identical text. The packaged copy preserves the notice in installations that exclude the repository root. Optional companion skills remain external and are not dependencies or bundled instructions.
 
@@ -33,4 +33,4 @@ GitHub release tags (`vX.Y.Z`) identify published versions. The [release planner
 
 [Publication](.github/publish.sh) runs serially against the current `main` commit. The release includes a standalone skill ZIP, a SHA-256 checksum, and installation commands pinned to its tag. The two marketplace catalogs on `main` point to `plugins`, a generated branch containing only the released skill, license, and versioned plugin manifests. This keeps unreleased edits out of the catalogs. A retry can rebuild that branch from the published version without another bump.
 
-GitHub CLI installs from GitHub releases. The Skills CLI installs from Git directly. Its [skills.sh listing](https://skills.sh/docs/faq) depends on user installs. CI disables telemetry. Only the publish job has write access.
+GitHub CLI resolves the latest release tag. The Skills CLI reads the `plugins` branch directly so both commands install the same version even when `main` has moved ahead. The [skills.sh listing](https://skills.sh/docs/faq) depends on user installs. CI disables telemetry. Only the publish job has write access.

@@ -83,22 +83,33 @@ jobs:
           for manifest in plugin.json .claude-plugin/plugin.json; do
             git show "FETCH_HEAD:$manifest" | jq -e --arg v "${TAG#v}" '.version == $v'
           done
-      - name: Verify the tagged GitHub CLI install
+      - name: Verify latest and pinned GitHub CLI installs
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh skill install "$GITHUB_REPOSITORY" "$SKILL@$TAG" --dir "$RUNNER_TEMP/github"
-          cmp LICENSE "$RUNNER_TEMP/github/$SKILL/LICENSE.txt"
           # gh adds tracking metadata and removes the blank line after it.
           skill_body() {
             sed '1,/^---$/d' "$1" | sed '1{/^$/d;}'
           }
-          test -s "$RUNNER_TEMP/github/$SKILL/SKILL.md"
-          diff <(skill_body "skills/$SKILL/SKILL.md") <(skill_body "$RUNNER_TEMP/github/$SKILL/SKILL.md")
-      - name: Verify the tagged Skills CLI install
+          for name in "$SKILL" "$SKILL@$TAG"; do
+            dest=$(mktemp -d)
+            gh skill install "$GITHUB_REPOSITORY" "$name" --dir "$dest"
+            cmp LICENSE "$dest/$SKILL/LICENSE.txt"
+            test -s "$dest/$SKILL/SKILL.md"
+            diff <(skill_body "skills/$SKILL/SKILL.md") <(skill_body "$dest/$SKILL/SKILL.md")
+          done
+      - name: Verify latest and pinned Skills CLI installs
         env:
           DISABLE_TELEMETRY: "1"
         run: |
-          cd "$(mktemp -d)"
-          npx --yes skills@1.12.2 add "$GITHUB_REPOSITORY@$TAG" --skill "$SKILL" --agent codex --copy -y
-          diff -r "$GITHUB_WORKSPACE/skills/$SKILL" ".agents/skills/$SKILL"
+          verify_skills_install() {
+            local expected_ref=$1
+            shift
+            cd "$(mktemp -d)"
+            npx --yes skills@1.12.2 add "$@" --agent codex --copy -y
+            diff -r "$GITHUB_WORKSPACE/skills/$SKILL" ".agents/skills/$SKILL"
+            # A silent fallback to main can look identical on release day.
+            jq -e --arg skill "$SKILL" --arg ref "$expected_ref" '.skills[$skill].ref == $ref' skills-lock.json
+          }
+          verify_skills_install plugins "https://github.com/$GITHUB_REPOSITORY/tree/plugins"
+          verify_skills_install "$TAG" "$GITHUB_REPOSITORY@$TAG" --skill "$SKILL"

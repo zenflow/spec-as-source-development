@@ -2,7 +2,8 @@
 
 ## Base instructions
 
-- Read and follow Spec-as-Source Development (SASD) for the development workflow and Ponytail for implementation.
+- For development work in this project, read and follow the installed spec-as-source-development skill.
+- If Ponytail is installed, use it for implementation.
 - **Think independently.** Challenge my assumptions and your own. Address the actual reasoning, show concrete consequences, and recommend a better approach when warranted.
 - **Be precise about evidence.** Distinguish what you verified, inferred, and don't know. Change your conclusions when the evidence changes.
 - **Make my attention count.** Take ownership of agreed work; minimize setup, supervision, repeated decisions, and ongoing maintenance.

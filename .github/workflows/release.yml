@@ -89,8 +89,12 @@ jobs:
         run: |
           gh skill install "$GITHUB_REPOSITORY" "$SKILL@$TAG" --dir "$RUNNER_TEMP/github"
           cmp LICENSE "$RUNNER_TEMP/github/$SKILL/LICENSE.txt"
-          # GitHub CLI adds tracking fields to frontmatter. Compare the instruction bodies.
-          diff <(sed '1,/^---$/d' "skills/$SKILL/SKILL.md") <(sed '1,/^---$/d' "$RUNNER_TEMP/github/$SKILL/SKILL.md")
+          # gh adds tracking metadata and removes the blank line after it.
+          skill_body() {
+            sed '1,/^---$/d' "$1" | sed '1{/^$/d;}'
+          }
+          test -s "$RUNNER_TEMP/github/$SKILL/SKILL.md"
+          diff <(skill_body "skills/$SKILL/SKILL.md") <(skill_body "$RUNNER_TEMP/github/$SKILL/SKILL.md")
       - name: Verify the tagged Skills CLI install
         env:
           DISABLE_TELEMETRY: "1"

@@ -71,7 +71,8 @@ Add this instruction to your application's `AGENTS.md`.
 For development work in this project, read and follow the installed spec-as-source-development skill.
 ```
 
-See the [README]({url}/blob/{tag}/README.md) for the workflow and examples.
+See the [{tag} README]({url}/blob/{tag}/README.md) for the workflow and examples.
+To install the latest release, follow the [current installation guide]({url}/blob/main/README.md#1-install-the-latest-release).
 
 Distributed under the MIT license.
 """

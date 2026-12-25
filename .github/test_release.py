@@ -23,7 +23,8 @@ class ReleaseTests(unittest.TestCase):
         tag, changes = plan("v0.2.0", ["feat: scope work (#2)\n\n- Allow checkpoints."])
         text = notes("owner/repo", "v0.2.0", tag, changes)
         for fragment in ("scope work (#2)", "Allow checkpoints.", "owner/repo@v0.3.0",
-                         "spec-as-source-development@v0.3.0", "/blob/v0.3.0/README.md", "MIT"):
+                         "spec-as-source-development@v0.3.0", "/blob/v0.3.0/README.md",
+                         "/blob/main/README.md#1-install-the-latest-release", "MIT"):
             self.assertIn(fragment, text)
 
     def test_invalid_inputs(self):

@@ -1,33 +1,23 @@
-# Agent instructions
+# Maintaining this skill
 
-## Development workflow
+Read and follow the [shared maintenance instructions](https://github.com/zenflow/skills/blob/main/docs/maintain.md) for edits, PRs and releases. Before editing, read `README.md` and the skill's `SKILL.md` on the current branch.
 
-Read and follow [Spec-as-Source Development](skills/spec-as-source-development/SKILL.md) when maintaining this repository.
+Preserve unrelated work. Treat examples as tests unless the user requests real action. Never commit credentials or private data.
 
-SKILL.md defines the methodology. Read [README.md](README.md) for its purpose and adoption experience, and [ARCHITECTURE.md](ARCHITECTURE.md) for package decisions.
+Squash approved PRs with the checked PR title as the commit title. Include only intentional release highlights and footers. Verify the resulting commit and release run.
 
-## Working in this repository
+If a guide is unavailable, report which instructions or checks you couldn't verify.
 
-- Keep changes focused on the requested outcome and preserve unrelated work.
-- Keep the canonical methodology in `skills/spec-as-source-development/SKILL.md`.
-- Keep the skill self-contained and its description specific about when it applies.
-- Update README guidance and examples when a change affects them; link to rules rather than copying them.
-- Keep `LICENSE` and `skills/spec-as-source-development/LICENSE.txt` identical.
-- Add supporting files only when they solve a concrete need.
-- Report what changed, what was verified, and anything incomplete or unverified.
+## Maintaining SASD
 
-## Evaluating methodology changes
+Read and follow [Spec-as-Source Development](skills/spec-as-source-development/SKILL.md) when maintaining this repository. Keep the canonical methodology in that file. Read [README.md](README.md) for its purpose and adoption experience, and [ARCHITECTURE.md](ARCHITECTURE.md) for package decisions.
 
-- Start with a concrete request and the expected agent behavior. Distinguish missing, ambiguous, or conflicting guidance from an agent ignoring a clear instruction.
-- Prefer clarifying or removing existing text. Add a rule only when its benefit justifies the extra context it consumes and the work it creates for users.
-- Compare the current and proposed guidance using that request and a related one whose outcome should stay the same. Where relevant, try reversing a decision or resuming in a fresh session.
+Keep the skill's description specific about when it applies. Add supporting files only when they solve a concrete need.
+
+When evaluating methodology changes, compare requests to review, edit the specification and implement the same change. Where relevant, try reversing a decision or resuming in a fresh session.
 
 ## Releasing
 
-Use [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) for commit subjects and PR titles. Squash with the PR title as the commit subject. Give users a concrete description of the change. Add any release highlights as Markdown bullets in the commit body.
+Follow the [recovery steps](https://github.com/zenflow/skills/blob/main/docs/release.md#recover-a-failed-run) before retrying [Check and release SASD](.github/workflows/release.yml) on the latest `main`. Never move a published tag or edit an existing `stable` branch by hand.
 
-- Use `feat:` for a minor release and `fix:`, `perf:`, or `revert:` for a patch.
-- Use `!` before the colon or a `BREAKING CHANGE:` footer for a major release, including before 1.0.
-- Use `ci:`, `docs:`, `build:`, `test:`, `chore:`, `refactor:`, or `style:` for supporting work. These alone do not trigger releases. An optional scope, such as `fix(skill):`, works for every type.
-
-Run `python3 -B -m unittest discover -s .github` for changes to release logic. The [workflow](.github/workflows/release.yml) validates PR titles and checks the skill before publishing from `main`. Check that `stable` points to the latest release commit and the install checks pass. To retry, run **Check and release SASD** from Actions on the latest `main`. Never move a published tag or edit `stable` by hand.
+To roll back the publisher, [pin the caller](https://github.com/zenflow/skills/blob/main/docs/release.md#add-the-caller) to a verified shared revision that supports SASD's release notes. Check for pending releases and use a `ci:` PR. A `revert:` title triggers a patch.

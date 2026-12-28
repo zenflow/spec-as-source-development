@@ -73,6 +73,8 @@ To use SASD without a project, type `@` in a chat and select `spec-as-source-dev
 
 For a **specific version**, use a pinned command from its [release notes](https://github.com/zenflow/spec-as-source-development/releases). New release notes also link to that version's README and the current installation guide.
 
+In the [v0.3.0 GitHub CLI command](https://github.com/zenflow/spec-as-source-development/releases/tag/v0.3.0), replace `spec-as-source-development@v0.3.0` with `spec-as-source-development --pin v0.3.0` to keep that version when you run [`gh skill update`](https://cli.github.com/manual/gh_skill_update).
+
 For a **manual install**, extract `spec-as-source-development-v*.zip` from the [latest release](https://github.com/zenflow/spec-as-source-development/releases/latest) into your agent's project skills directory. For example, Codex should find `.agents/skills/spec-as-source-development/SKILL.md`.
 
 </details>

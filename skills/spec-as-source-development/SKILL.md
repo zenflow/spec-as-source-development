@@ -1,5 +1,6 @@
 ---
 name: spec-as-source-development
+license: MIT
 description: >-
   Keep human intent authoritative in a living README and linked requirements,
   derive subordinate technical design, and implement and verify software against

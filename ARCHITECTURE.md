@@ -29,8 +29,8 @@ Both license files contain identical text. The packaged copy preserves the notic
 
 ## Release and distribution
 
-GitHub release tags (`vX.Y.Z`) identify published versions. The [release planner](.github/release.py) reads non-merge commits since the most recent published tag and applies the largest [version bump](AGENTS.md#releasing) once. The workflow uses the runner's Python, Git and GitHub CLI. The packaged skill still contains only the instructions and license.
+SASD keeps its own GitHub releases and `vX.Y.Z` tags. The [caller](.github/workflows/release.yml) follows the [shared workflow](https://github.com/zenflow/skills/blob/main/docs/release.md) on `main` so reviewed fixes reach SASD automatically. Only the publisher can write. It applies the largest [version bump](https://github.com/zenflow/skills/blob/main/docs/maintain.md#open-and-merge-pull-requests) since the latest stable release.
 
-[Publication](.github/publish.sh) runs serially against the current `main` commit. The GitHub release includes a standalone skill ZIP, a SHA-256 checksum, and installation commands pinned to its tag. Distribution through any marketplace requires separate approval.
+[SASD's release notes](.github/release-notes.md) supply the project name, activation instruction and link to the current installation guide. The shared publisher adds the changes, comparison, pinned commands and tagged README. It uploads a standalone skill ZIP and SHA-256 checksum. Marketplace distribution requires separate approval.
 
-GitHub CLI resolves the latest release tag. For the Skills CLI, the publisher creates or fast-forwards `stable` to that same commit. A retry can restore a missing branch without a new release, even when `main` has moved ahead. The [skills.sh listing](https://skills.sh/docs/faq) depends on user installs. CI disables telemetry. Only the publish job has write access.
+GitHub CLI resolves the latest release tag. For the Skills CLI, the publisher creates or fast-forwards `stable` to that same commit. A retry can restore a missing branch without a new release, even when `main` has moved ahead. The retired `plugins` history remains available for existing locks. The [skills.sh listing](https://skills.sh/docs/faq) depends on user installs. CI disables telemetry.

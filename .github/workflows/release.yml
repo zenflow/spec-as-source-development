@@ -28,8 +28,6 @@ jobs:
         run: |
           python3 -B -m unittest discover -s .github -v
           cmp LICENSE skills/spec-as-source-development/LICENSE.txt
-          jq -e '.plugins[0].name == "spec-as-source-development"' .agents/plugins/marketplace.json .claude-plugin/marketplace.json
-          jq -e '.name == "spec-as-source-development"' .github/plugin-template.json
           bash -n .github/publish.sh
       - name: Validate the Agent Skill with GitHub CLI
         env:
@@ -57,7 +55,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-      - name: Publish the GitHub release and marketplace plugin
+      - name: Publish the GitHub release and advance stable
         id: publish
         env:
           GH_TOKEN: ${{ github.token }}
@@ -74,15 +72,8 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ env.TAG }}
+          ref: refs/tags/${{ env.TAG }}
           persist-credentials: false
-      - name: Compare marketplace files with the published tag
-        run: |
-          git fetch --depth=1 origin refs/heads/plugins
-          git diff --exit-code HEAD FETCH_HEAD -- LICENSE skills
-          for manifest in plugin.json .claude-plugin/plugin.json; do
-            git show "FETCH_HEAD:$manifest" | jq -e --arg v "${TAG#v}" '.version == $v'
-          done
       - name: Verify latest and pinned GitHub CLI installs
         env:
           GH_TOKEN: ${{ github.token }}
@@ -102,6 +93,7 @@ jobs:
         env:
           DISABLE_TELEMETRY: "1"
         run: |
+          commit=$(git rev-parse HEAD)
           verify_skills_install() {
             local expected_ref=$1
             shift
@@ -109,7 +101,8 @@ jobs:
             npx --yes skills@1.12.2 add "$@" --agent codex --copy -y
             diff -r "$GITHUB_WORKSPACE/skills/$SKILL" ".agents/skills/$SKILL"
             # A silent fallback to main can look identical on release day.
-            jq -e --arg skill "$SKILL" --arg ref "$expected_ref" '.skills[$skill].ref == $ref' skills-lock.json
+            jq -e --arg skill "$SKILL" --arg ref "$expected_ref" --arg sha "$commit" --arg repo "$GITHUB_REPOSITORY" \
+              '.skills[$skill] | .source == $repo and .ref == $ref and .commit == $sha' skills-lock.json
           }
-          verify_skills_install plugins "https://github.com/$GITHUB_REPOSITORY/tree/plugins"
+          verify_skills_install stable "$GITHUB_REPOSITORY#stable"
           verify_skills_install "$TAG" "$GITHUB_REPOSITORY@$TAG" --skill "$SKILL"

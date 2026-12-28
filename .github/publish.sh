@@ -18,6 +18,8 @@ if [[ -n $tag ]]; then
     echo "Refusing to reuse $tag at another commit." >&2
     exit 1
   fi
+  # Catch a divergent stable branch before creating the release.
+  git push --dry-run origin "$head:refs/heads/stable"
   archive="spec-as-source-development-$tag.zip"
   (cd skills && git archive --format=zip HEAD spec-as-source-development) > "$archive"
   unzip -t "$archive"
@@ -30,23 +32,9 @@ else
   tag=$previous
   source_commit=$(git rev-parse "$tag^{commit}")
 fi
-[[ $(gh api "repos/$repo/commits/$tag" --jq .sha) == "$source_commit" ]]
-echo "tag=$tag" >> "$GITHUB_OUTPUT"
 
-# Also runs on retries and the initial setup push. Only ship the published skill.
-out="$RUNNER_TEMP/plugins"
-if git show-ref --verify --quiet refs/remotes/origin/plugins; then
-  git worktree add --detach "$out" origin/plugins
-else
-  git worktree add --orphan -b plugins "$out"
-fi
-git -C "$out" restore --source="$source_commit" --staged --worktree -- LICENSE skills
-mkdir -p "$out/.claude-plugin"
-jq --arg version "${tag#v}" '.version = $version' .github/plugin-template.json > "$out/plugin.json"
-jq 'del(."$schema")' "$out/plugin.json" > "$out/.claude-plugin/plugin.json"
-git -C "$out" add plugin.json .claude-plugin/plugin.json
-if ! git -C "$out" diff --cached --quiet; then
-  git -C "$out" -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-    commit -m "chore: publish SASD $tag from $source_commit"
-  git push origin "$(git -C "$out" rev-parse HEAD):refs/heads/plugins"
-fi
+# A retry also restores a missing branch. Refuse to rewind or replace its history.
+[[ $(gh release view --json tagName --jq .tagName) == "$tag" ]]
+[[ $(gh api "repos/$repo/commits/$tag" --jq .sha) == "$source_commit" ]]
+git push origin "$source_commit:refs/heads/stable"
+echo "tag=$tag" >> "$GITHUB_OUTPUT"

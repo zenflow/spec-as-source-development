@@ -35,7 +35,7 @@ From your project root, run **one** of these commands. Select your agent and **P
 **[Skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-add)** (Node.js and Git)
 
 ```sh
-npx skills add https://github.com/zenflow/spec-as-source-development/tree/plugins
+npx skills add "zenflow/spec-as-source-development#stable"
 ```
 
 **[GitHub CLI](https://cli.github.com/manual/gh_skill_install)** (requires `gh skill`)
@@ -44,7 +44,9 @@ npx skills add https://github.com/zenflow/spec-as-source-development/tree/plugin
 gh skill install zenflow/spec-as-source-development spec-as-source-development
 ```
 
-Keep `/tree/plugins` in the `npx` command. Each release copies the tagged skill to that branch. The shorter URL follows `main` and can include unreleased changes.
+Keep `#stable` in the `npx` command to follow the latest release. Omitting it follows `main`, which can include unreleased changes.
+
+The old `plugins` branch no longer receives updates. If you installed from it, check for local edits before running the `npx` command above. Review and commit the updated `skills-lock.json` with the skill.
 
 <details>
 <summary>Install or update SASD in ChatGPT</summary>
@@ -67,19 +69,11 @@ To use SASD without a project, type `@` in a chat and select `spec-as-source-dev
 </details>
 
 <details>
-<summary>Pin a version, install manually, or use a plugin</summary>
+<summary>Pin a version or install manually</summary>
 
 For a **specific version**, use a pinned command from its [release notes](https://github.com/zenflow/spec-as-source-development/releases). New release notes also link to that version's README and the current installation guide.
 
 For a **manual install**, extract `spec-as-source-development-v*.zip` from the [latest release](https://github.com/zenflow/spec-as-source-development/releases/latest) into your agent's project skills directory. For example, Codex should find `.agents/skills/spec-as-source-development/SKILL.md`.
-
-To install a **plugin**, run both commands in your client's row. Register the marketplace only once.
-
-| Client | Register the marketplace | Install the plugin |
-| --- | --- | --- |
-| Codex | `codex plugin marketplace add zenflow/spec-as-source-development` | `codex plugin add spec-as-source-development@zenflow-sasd` |
-| Claude Code | `claude plugin marketplace add zenflow/spec-as-source-development` | `claude plugin install spec-as-source-development@zenflow-sasd` |
-| Copilot CLI | `copilot plugin marketplace add zenflow/spec-as-source-development` | `copilot plugin install spec-as-source-development@zenflow-sasd` |
 
 </details>
 

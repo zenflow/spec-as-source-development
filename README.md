@@ -54,9 +54,9 @@ Add this line to your project's `AGENTS.md` or the equivalent file your agent re
 For development work in this project, read and follow the installed spec-as-source-development skill.
 ```
 
-For a new instructions file, you can use the [starter](examples/AGENTS.md) instead. [Ponytail](https://github.com/DietrichGebert/ponytail/blob/main/INSTALL.md#skills-cli) is an optional companion for keeping implementations small.
+For a new instructions file, you can use the [starter](examples/AGENTS.md) instead.
 
-To check the setup, start a fresh session in the project and ask “Which skill defines our development workflow? Read it and show me its path without changing any files.”
+[Ponytail](https://github.com/DietrichGebert/ponytail/blob/main/INSTALL.md#skills-cli) is an optional companion for keeping implementations small.
 
 ### 3. Write your README
 

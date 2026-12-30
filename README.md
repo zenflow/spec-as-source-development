@@ -30,21 +30,9 @@ The agent exposes consequential gaps and derives the necessary technical sub-spe
 
 ### 1. Install the latest release
 
-Both methods below follow the latest [release](https://github.com/zenflow/spec-as-source-development/releases/latest). To pin a version, use its tag, for example `zenflow/spec-as-source-development#v0.1.0`.
+> Use [Manage Skills](https://github.com/zenflow/manage-skills#install) to install `zenflow/spec-as-source-development`.
 
-#### In a project
-
-With Node.js and Git installed, run the [Skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-add) from the project root for Codex and GitHub Copilot in VS Code.
-
-```sh
-npx skills add "zenflow/spec-as-source-development#stable" --project --agent codex github-copilot --copy --yes
-```
-
-Commit `.agents/skills/spec-as-source-development/` and `skills-lock.json` together. See the [project guide](https://github.com/zenflow/skills/blob/main/docs/project.md#update-skills) for updates and migration from `#plugins`.
-
-#### In ChatGPT
-
-If your account supports [Skills](https://help.openai.com/en/articles/20001066-skills-in-chatgpt), use the [install and update prompt](https://github.com/zenflow/skills/blob/main/docs/chatgpt.md) with `zenflow/spec-as-source-development` as the only repository.
+This is a standard [Agent Skills](https://agentskills.io/specification) package. You can also use the [Skills CLI](https://github.com/vercel-labs/skills) directly or upload the [skill ZIP](https://github.com/zenflow/spec-as-source-development/releases/latest) to [ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt).
 
 ### 2. Tell your agent to use SASD
 

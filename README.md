@@ -1,6 +1,6 @@
 # Spec-as-Source Development
 
-**A lightweight spec-driven development framework for keeping human intent authoritative while making implementation regenerable.**
+**A lightweight [spec-driven development](https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html#definition) (SDD) framework for keeping human intent authoritative while making implementation regenerable.**
 
 As AI reduces implementation effort, specifying intent and validating results become increasingly important. Spec-driven development gives that work a durable foundation: an explicit description of what the software should do, against which any implementation can be judged.
 

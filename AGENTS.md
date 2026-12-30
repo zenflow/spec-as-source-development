@@ -20,4 +20,4 @@ When evaluating methodology changes, compare requests to review, edit the specif
 
 Follow the [recovery steps](https://github.com/zenflow/skills/blob/main/docs/release.md#recover-a-failed-run) before retrying [Check and release SASD](.github/workflows/release.yml) on the latest `main`. Never move a published tag or edit an existing `stable` branch by hand.
 
-To roll back the publisher, [pin the caller](https://github.com/zenflow/skills/blob/main/docs/release.md#add-the-caller) to a verified shared revision that supports SASD's release notes. Check for pending releases and use a `ci:` PR. A `revert:` title triggers a patch.
+To roll back the publisher, [pin the caller](https://github.com/zenflow/skills/blob/main/docs/release.md#add-the-caller) to a verified shared revision. Check for pending releases and use a `ci:` PR. A `revert:` title triggers a patch.

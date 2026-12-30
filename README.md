@@ -71,7 +71,7 @@ To use SASD without a project, type `@` in a chat and select `spec-as-source-dev
 <details>
 <summary>Pin a version or install manually</summary>
 
-For a **specific version**, use a pinned command from its [release notes](https://github.com/zenflow/spec-as-source-development/releases). New release notes also link to that version's README and the current installation guide.
+For a **specific version**, use a pinned command from its [release notes](https://github.com/zenflow/spec-as-source-development/releases). New release notes link to both the README for that version and the current README.
 
 In the [v0.3.0 GitHub CLI command](https://github.com/zenflow/spec-as-source-development/releases/tag/v0.3.0), replace `spec-as-source-development@v0.3.0` with `spec-as-source-development --pin v0.3.0` to keep that version when you run [`gh skill update`](https://cli.github.com/manual/gh_skill_update).
 

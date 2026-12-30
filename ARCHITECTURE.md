@@ -31,6 +31,6 @@ Both license files contain identical text. The packaged copy preserves the notic
 
 SASD keeps its own GitHub releases and `vX.Y.Z` tags. The [caller](.github/workflows/release.yml) follows the [shared workflow](https://github.com/zenflow/skills/blob/main/docs/release.md) on `main` so reviewed fixes reach SASD automatically. Only the publisher can write. It applies the largest [version bump](https://github.com/zenflow/skills/blob/main/docs/maintain.md#open-and-merge-pull-requests) since the latest stable release.
 
-[SASD's release notes](.github/release-notes.md) supply the project name, activation instruction and link to the current installation guide. The shared publisher adds the changes, comparison, pinned commands and tagged README. It uploads a standalone skill ZIP and SHA-256 checksum. Marketplace distribution requires separate approval.
+The shared publisher generates the [standard release notes](https://github.com/zenflow/skills/blob/main/docs/release.md#what-ships) and uploads a standalone skill ZIP and SHA-256 checksum. Marketplace distribution requires separate approval.
 
 GitHub CLI resolves the latest release tag. For the Skills CLI, the publisher creates or fast-forwards `stable` to that same commit. A retry can restore a missing branch without a new release, even when `main` has moved ahead. The retired `plugins` history remains available for existing locks. The [skills.sh listing](https://skills.sh/docs/faq) depends on user installs. CI disables telemetry.
